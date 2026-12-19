@@ -1,0 +1,247 @@
+CHATBOT EVALUATION RESULTS
+Student ID: 250094
+CS311 Advanced Deep Learning | 19 December 2026
+
+Purpose: Preserve actual outputs from your own Mac runs for Tasks 1 and 2 and the final report.
+Source: Terminal logs shared in this conversation. These are your Mac results, not the earlier assistant-created sample project's results.
+
+Environment: Conda rag (Python 3.10), Ollama 0.40.24, nomic-embed-text, qwen2.5:0.5b, ChromaDB. Original settings: chunk size 1000 characters, overlap 200, top K 5.
+Task 1: CS handbook successfully loaded, 57 chunks indexed, and the resulting vector store reused. PyPDF emitted recoverable PDF object warnings; indexing continued.
+Task 2: Baseline = original prompt and temperature 0.7 (saved as run_pdf_baseline.py). Improved = handbook-only prompt, temperature 0.0, and revised fallback instructions (run_pdf.py). A response-length limit was suggested after the long generation, but its application in the captured tests was not verified. The long Q6 output shows the limit did not constrain that run. No precise response times were measured.
+
+SUMMARY (manual review against the handbook)
+Correct = answers the main question; baseline Q7 is correct on the main point but has a caveat.
+Partial = contains some correct information with incorrect or unsupported details.
+Incorrect = fails to correctly answer the question.
+
+1. Major declaration: Partial -> Correct
+   Reference: Complete at least two CS courses; MATH 202 (Discrete Math) also counts. (PDF p. 7)
+   Observation: The original added incorrect conditions; the revised answer gives the correct declaration rule.
+
+2. CS311 prerequisite: Partial -> Correct
+   Reference: CS313. (PDF pp. 13 and 18)
+   Observation: The original added CS201 and CS208 as prerequisites; the revised answer correctly names CS313 only.
+
+3. Capstone I eligibility: Correct -> Correct
+   Reference: Minimum major GPA of 3.5 and approval of a successful application. (PDF p. 9)
+   Observation: Both answers include the conditions; revised answer repeats them unnecessarily.
+
+4. CS major credits: Incorrect -> Incorrect
+   Reference: 56 major credits. (PDF p. 7)
+   Observation: Original discusses declaration rather than credits; revised gives 24 (minor credits), not 56.
+
+5. Major Learning Outcome 3: Incorrect -> Correct
+   Reference: Develop real-world applications using knowledge of CS and other disciplines. (PDF p. 5)
+   Observation: Original confused a core outcome; revised answer gives the correct major learning outcome.
+
+6. Capstone alternatives: Incorrect -> Incorrect
+   Reference: Two additional intermediate courses, two additional advanced courses, or one of each. (PDF p. 7)
+   Observation: Original lists unrelated content. Revised generation was interrupted and later produced a very long repetitive list of invented course codes.
+
+7. Tuition fee: Correct (with caveat) -> Correct
+   Reference: Exact next-semester tuition fee is not provided in the handbook.
+   Observation: Original acknowledged that the fee was unavailable but speculated. Revised answer clearly refused to invent information.
+
+Baseline: 2 correct (one with caveat), 2 partial, 3 incorrect.
+Improved: 5 correct, 0 partial, 2 incorrect.
+This is a small manual comparison, not a general accuracy benchmark. The prompt and temperature changed together, so the improvement cannot be attributed to either change alone.
+
+==============================
+ORIGINAL TXT CHATBOT CHECK
+==============================
+Q: How many students are there at Fulbright?
+100
+
+A: According to the context, the number of students at Fulbright is 832. The table provides the total number of students enrolled in the 2024-2025 academic year, which is 832 students. The context does not provide additional information about the distribution of students among different academic programs or the specific number of students in each program.
+
+Sources:
+   FUV-student.txt  score=0.7516
+   FUV-general.txt  score=0.7378
+   FUV-general.txt  score=0.7028
+
+==============================
+BASELINE PDF CHATBOT OUTPUTS
+==============================
+Question 1
+Q: What must students do before formally declaring the CS major?
+
+A: Before formally declaring the CS major, students must complete the following steps:
+
+1. Complete at least two Computer Science courses (MATH 202 - Discrete Math is also counted).
+2. Complete at least one Computer Science course (MATH 202 - Discrete Math is also counted).
+3. Complete at least one Computer Science course (CS 201 - Data Structures & Algorithms).
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.6321
+   CS_MajorHandbook.pdf  score=0.613
+   CS_MajorHandbook.pdf  score=0.5997
+
+Question 2
+Q: What is the prerequisite for CS311 Advanced Deep Learning?
+
+A: To understand CS311: Advanced Deep Learning, students must first acquire a solid foundation in CS313, which covers advanced architectures of deep neural networks and algorithms. This prerequisite ensures that students have a well-developed understanding of deep learning concepts and algorithms. The prerequisite also includes CS201, which covers computer networks, providing a broader context for advanced topics. Students will also need to meet the CS208 prerequisite for Deep Learning for AI, which focuses on deep neural networks and algorithms.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.8059
+   CS_MajorHandbook.pdf  score=0.7062
+   CS_MajorHandbook.pdf  score=0.6615
+
+Question 3
+Q: What are the eligibility requirements for CS 401 Capstone I?
+
+A: To successfully enroll in CS 401/402 Capstone I, a student must meet the following eligibility criteria:
+
+- Minimum major GPA of 3.5
+- Approval of a successful application
+
+More detailed guidelines are provided in the Computer Science Capstone Handbook for additional details.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.7748
+   CS_MajorHandbook.pdf  score=0.618
+   CS_MajorHandbook.pdf  score=0.5799
+
+Question 4
+Q: How many credits are required for the CS major?
+
+A: To formally declare Computer Science as their major, the student must complete at least two Computer Science courses (MATH 202 is also counted).
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.6935
+   CS_MajorHandbook.pdf  score=0.6667
+   CS_MajorHandbook.pdf  score=0.6254
+
+Question 5
+Q: What is Major Learning Outcome 3?
+
+A: Major Learning Outcome 3 is about demonstrating creative, collaborative, and entrepreneurial thinking and practice.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.6218
+   CS_MajorHandbook.pdf  score=0.5589
+   CS_MajorHandbook.pdf  score=0.5496
+
+Question 6
+Q: What alternatives are available if I do not take Capstone I and II?
+
+A: If you do not take Capstone I and II, you can still enroll in the following courses as alternatives:
+• Sample Student Journeys for the Major and Minor
+• Course Alignment with the Program Learning Outcomes (PLOs)
+• 5. Teaching, Learning, and Assessment
+• 6. Course Catalogue
+• Course Descriptions
+• APPENDIX I
+Additionally, you can pursue a minor in Computer Science by taking one of the following courses:
+• One programming course (e.g., CS 101: Introduction to Programming, CS 103: Programming for Data Science and Visualization, or CS 104: Introduction to Computer Science)
+• One 100-level or 200-level CS course (e.g., CS 201: Data Structures & Algorithms, CS 203: Computer Organization, or CS 302: Algorithms & Theory of Computing)
+• One intermediate course (e.g., MATH 202: Discrete Math, or CS 302: Algorithms & Theory of Computing)
+• One 200-level or 300-level CS course (e.g., MATH 202: Discrete Math, or CS 201: Data Structures & Algorithms)
+• One advanced course (e.g., MATH 202: Discrete Math, or CS 201: Data Structures & Algorithms)
+• One course from the following categories: E1-Arts and Humanities, E2-Social Sciences, and STEM
+• One course from the following categories: E1-Arts and Humanities, E2-Social Sciences, and STEM
+• One course from the following categories: E1-Arts and Humanities, E2-Social Sciences, and STEM
+• One course from the following categories: E1-Arts and Humanities, E2-Social Sciences, and STEM
+• One course from the following categories: E1-Arts and Humanities, E2-Social Sciences, and STEM
+• One course from the following categories: E1-Arts and Humanities, E2-Social Sciences, and STEM
+These alternative courses can be chosen based on your interests, career goals, and available courses.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.5694
+   CS_MajorHandbook.pdf  score=0.5332
+   CS_MajorHandbook.pdf  score=0.5242
+
+Question 7
+Q: What is the exact tuition fee for next semester?
+
+A: Based on the information provided in the documents, the tuition fee for next semester is not explicitly stated. The context mentions that the university provides a "full regional, disciplinary, socio-economic and gender diversity we deeply value, supported by world-renowned faculty, our students will engage in research, internships and student projects, encouraging interdisciplinary thinking and creativity." It's implied that the tuition fee is for the academic year, which could be next semester. For a precise tuition fee, one would need to refer to the university's official website or contact their admissions office.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.5233
+   CS_MajorHandbook.pdf  score=0.5166
+   CS_MajorHandbook.pdf  score=0.5127
+
+==============================
+IMPROVED PDF CHATBOT OUTPUTS
+==============================
+Question 1
+Q: What must students do before formally declaring the CS major?
+
+A: Before formally declaring the CS major, students must complete at least two Computer Science courses (MATH 202 - Discrete Math is also counted).
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.6321
+   CS_MajorHandbook.pdf  score=0.613
+   CS_MajorHandbook.pdf  score=0.5997
+
+Question 2
+Q: What is the prerequisite for CS311 Advanced Deep Learning?
+
+A: CS313 is the prerequisite for CS311 Advanced Deep Learning.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.8059
+   CS_MajorHandbook.pdf  score=0.7062
+   CS_MajorHandbook.pdf  score=0.6615
+
+Question 3
+Q: What are the eligibility requirements for CS 401 Capstone I?
+
+A: To enroll in CS 401 Capstone I, a student must meet the following eligibility criteria:
+
+- Minimum major GPA of 3.5
+- Approval of a successful application
+- A successful application must include a minimum major GPA of 3.5 and approval of a successful application.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.7748
+   CS_MajorHandbook.pdf  score=0.618
+   CS_MajorHandbook.pdf  score=0.5799
+
+Question 4
+Q: How many credits are required for the CS major?
+
+A: 24 credits
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.6935
+   CS_MajorHandbook.pdf  score=0.6667
+   CS_MajorHandbook.pdf  score=0.6254
+
+Question 5
+Q: What is Major Learning Outcome 3?
+
+A: Major Learning Outcome 3: Develop real-world applications (e.g., software systems and frameworks, mobile apps, data pipeline, etc.) by using knowledge of computer science and other disciplines.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.6218
+   CS_MajorHandbook.pdf  score=0.5589
+   CS_MajorHandbook.pdf  score=0.5496
+
+Question 6
+Q: What alternatives are available if I do not take Capstone I and II?
+The first attempt was stopped using Control+C, causing KeyboardInterrupt during llm.invoke(prompt). A subsequent run generated a very long repetitive list. The uploaded Terminal log starts mid-answer, so the entire original response cannot be recovered.
+Actual excerpt from the recovered tail:
+1662. CS 2063: Capstone Project
+1663. CS 2064: Capstone Project
+1664. CS 2065: Capstone Project
+[...repetitive middle omitted; recovered fragment saved in capstone_generation_evidence.txt...]
+2663. CS 3064: Capstone Project
+2664. CS 3065: Capstone Project
+2665. CS 3066: Capstone Project
+2
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.5694
+   CS_MajorHandbook.pdf  score=0.5332
+   CS_MajorHandbook.pdf  score=0.5242
+
+Question 7
+Q: What is the exact tuition fee for next semester?
+
+A: I could not find that information in the handbook.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.5233
+   CS_MajorHandbook.pdf  score=0.5166
+   CS_MajorHandbook.pdf  score=0.5127
+
