@@ -8,6 +8,8 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
+    ports:
+      - "127.0.0.1:8501:8501"
     environment:
       OLLAMA_URL: http://ollama:11434
       VECTOR_STORE: /app/storage/vector_store

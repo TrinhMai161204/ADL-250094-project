@@ -8,4 +8,6 @@ RUN pip install --no-cache-dir -r requirements-docker.txt
 
 COPY source_code/ .
 
-CMD ["python", "run_pdf.py"]
+EXPOSE 8501
+
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0"]
