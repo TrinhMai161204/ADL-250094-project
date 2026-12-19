@@ -1,0 +1,120 @@
+TASK 3: DOCKER DEPLOYMENT - ACTUAL TEST EVIDENCE
+Student ID: 250094
+19 December 2026
+
+The supplied Terminal log shows:
+- Docker Compose successfully started the Ollama container.
+- nomic-embed-text and qwen2.5:0.5b were downloaded inside Ollama.
+- The app image built successfully using Python 3.10 (81.1 s displayed).
+- The first app container run loaded the CS handbook and indexed 57 chunks.
+- It answered the CS 401 Capstone I eligibility question correctly: minimum major GPA 3.5 and approval of a successful application.
+- The vector database is persisted using a Docker named volume.
+
+Below is the relevant original Terminal output, with identifying shell prompts replaced with "$". Earlier unrelated setup output has been omitted.
+
+$ docker compose up -d ollama
+[+] up 8/8
+ ✔ Image ollama/ollama:latest Pulled                                                                                    55.7s
+ ✔ Network docker_default     Created                                                                                    0.1s
+ ✔ Volume docker_models       Created                                                                                    0.2s
+ ✔ Container docker-ollama-1  Started                                                                                    0.7s
+$ docker compose exec ollama ollama pull nomic-embed-text
+pulling manifest 
+pulling 970aa74c0a90:  99% ▕██████████████████████████████████████████████████████████████ ▏ 272 MB/274 MB   45 MB/s      0s
+pulling 31df23ea7daa: 100% ▕███████████████████████████████████████████████████████████████▏  420 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+$ docker compose exec ollama ollama pull qwen2.5:0.5b
+pulling manifest 
+pulling c5396e06af29: 100% ▕██████████████████████████████████████████████████████████████ ▏ 396 MB/397 MB   95 MB/s      0s
+pulling 005f95c74751: 100% ▕███████████████████████████████████████████████████████████████▏  490 B                         
+verifying sha256 digest 
+writing manifest 
+success 
+$ docker compose exec ollama ollama list
+NAME                       ID              SIZE      MODIFIED       
+qwen2.5:0.5b               a8b0c5157701    397 MB    6 seconds ago     
+nomic-embed-text:latest    0a109f422b47    274 MB    24 seconds ago    
+$ docker compose build app
+[+] Building 80.8s (13/13) FINISHED                                                                                          
+ => [internal] load local bake definitions                                                                              0.0s
+ => => reading from stdin 569B                                                                                          0.0s
+ => [internal] load build definition from Dockerfile                                                                    0.1s
+ => => transferring dockerfile: 223B                                                                                    0.1s
+ => [internal] load metadata for docker.io/library/python:3.10-slim                                                     3.4s
+ => [auth] library/python:pull token for registry-1.docker.io                                                           0.0s
+ => [internal] load .dockerignore                                                                                       0.0s
+ => => transferring context: 132B                                                                                       0.0s
+ => [1/5] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e  3.1s
+ => => resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e  0.0s
+ => => sha256:e438e1ba382f38ea04488b457dd14dd5fdfbfc62f3c40058d42f4442f08ead9a 0B / 250B                               76.7s
+ => => sha256:11ac7ae14ecdc34224ee2852890f802ebc8efd8fae275a29cb2cb11127d26ae0 13.87MB / 13.87MB                        0.9s
+ => => sha256:79f4d98c31c2d8174aa8768b7d419a89cf8d082b14fb415c204d4b03229fbdbc 1.28MB / 1.28MB                          1.5s
+ => => sha256:bbeda6b4abb749f743f4547ef5a28070a14de8caef211daa5afb78d5b5fa21ba 30.20MB / 30.20MB                        2.1s
+ => => extracting sha256:bbeda6b4abb749f743f4547ef5a28070a14de8caef211daa5afb78d5b5fa21ba                               0.6s
+ => => extracting sha256:79f4d98c31c2d8174aa8768b7d419a89cf8d082b14fb415c204d4b03229fbdbc                               0.1s
+ => => extracting sha256:11ac7ae14ecdc34224ee2852890f802ebc8efd8fae275a29cb2cb11127d26ae0                               0.3s
+ => => extracting sha256:e438e1ba382f38ea04488b457dd14dd5fdfbfc62f3c40058d42f4442f08ead9a                               0.0s
+ => [internal] load build context                                                                                       0.0s
+ => => transferring context: 2.18MB                                                                                     0.0s
+ => [2/5] WORKDIR /app                                                                                                  0.3s
+ => [3/5] COPY docker/requirements-docker.txt .                                                                         0.0s
+ => [4/5] RUN pip install --no-cache-dir -r requirements-docker.txt                                                    50.9s
+ => [5/5] COPY source_code/ .                                                                                           0.1s
+ => exporting to image                                                                                                 22.0s
+ => => exporting layers                                                                                                17.6s
+ => => exporting manifest sha256:82dca49e1d940ccda0498f01ceb72b95905521933b631c802703e458106dfb82                       0.0s
+ => => exporting config sha256:3f50c80a3d69bd13f54057215e036850b85e94c661fdb9ed9aabddcc251948ae                         0.0s
+ => => exporting attestation manifest sha256:8e1e10e5e15191f59f7c277d5e9810584f626341c0076572faca07a937d9fbcd           0.0s
+ => => exporting manifest list sha256:f5b6fc75f068aa00e544138f6d0c7e8b864a96f78717e043abde81dcc4853ff7                  0.0s
+ => => naming to docker.io/library/docker-app:latest                                                                    0.0s
+ => => unpacking to docker.io/library/docker-app:latest                                                                 4.4s
+ => resolving provenance for metadata file                                                                              0.2s
+[+] build 1/1
+ ✔ Image docker-app Built                                                                                               81.1s
+$ docker compose run --rm app python run_pdf.py --question "What are the eligibility requirements for CS 401 Capstone I?"
+[+] run 3/3
+ ✔ Container docker-ollama-1             Running                                                                         0.0s
+ ✔ Volume docker_vectors                 Created                                                                         0.0s
+ ✔ Container docker-app-run-ea718b09c1b0 Created                                                                         0.0s
+Loading Ollama embeddings: nomic-embed-text
+No vector store found. Indexing documents...
+Loading: CS_MajorHandbook.pdf
+Ignoring wrong pointing object 6 0 (offset 0)
+Ignoring wrong pointing object 8 0 (offset 0)
+Ignoring wrong pointing object 10 0 (offset 0)
+Ignoring wrong pointing object 12 0 (offset 0)
+Ignoring wrong pointing object 14 0 (offset 0)
+Ignoring wrong pointing object 16 0 (offset 0)
+Ignoring wrong pointing object 26 0 (offset 0)
+Ignoring wrong pointing object 28 0 (offset 0)
+Ignoring wrong pointing object 41 0 (offset 0)
+Ignoring wrong pointing object 59 0 (offset 0)
+Ignoring wrong pointing object 61 0 (offset 0)
+Ignoring wrong pointing object 63 0 (offset 0)
+Ignoring wrong pointing object 73 0 (offset 0)
+Ignoring wrong pointing object 82 0 (offset 0)
+Ignoring wrong pointing object 85 0 (offset 0)
+Ignoring wrong pointing object 91 0 (offset 0)
+Ignoring wrong pointing object 93 0 (offset 0)
+Ignoring wrong pointing object 103 0 (offset 0)
+Ignoring wrong pointing object 111 0 (offset 0)
+Ignoring wrong pointing object 113 0 (offset 0)
+Ignoring wrong pointing object 134 0 (offset 0)
+Ignoring wrong pointing object 136 0 (offset 0)
+Ignoring wrong pointing object 138 0 (offset 0)
+Ignoring wrong pointing object 145 0 (offset 0)
+Ignoring wrong pointing object 171 0 (offset 0)
+Ignoring wrong pointing object 176 0 (offset 0)
+  Indexing 57 chunks...
+Connecting to Ollama (qwen2.5:0.5b)...
+Q: What are the eligibility requirements for CS 401 Capstone I?
+
+A: To enroll in CS 401 Capstone I, a student must have a minimum major GPA of 3.5 and approval of a successful application. More detailed guidelines for the Capstone in Computer Science can be found in the Computer Science Capstone Handbook.
+
+Sources:
+   CS_MajorHandbook.pdf  score=0.7748
+   CS_MajorHandbook.pdf  score=0.618
+   CS_MajorHandbook.pdf  score=0.5799
+$

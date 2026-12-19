@@ -1,0 +1,8 @@
+.git
+.venv
+**/__pycache__
+**/vector_store
+**/.DS_Store
+major_handbook_pdfs
+report
+demo_video

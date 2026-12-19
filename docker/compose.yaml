@@ -1,0 +1,21 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - models:/root/.ollama
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      VECTOR_STORE: /app/storage/vector_store
+    volumes:
+      - vectors:/app/storage
+    depends_on:
+      - ollama
+
+volumes:
+  models:
+  vectors:

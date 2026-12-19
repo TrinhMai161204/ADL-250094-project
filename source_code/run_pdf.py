@@ -8,6 +8,7 @@ Usage: python run_txt.py
 
 # IMPORT LIBRARIES
 import sys
+import os
 from pypdf import PdfReader
 from pathlib import Path
 from typing import Dict, Any
@@ -18,14 +19,14 @@ from langchain_ollama import OllamaLLM, OllamaEmbeddings
 
 # RAG SETTINGS
 DATA_DIR = "data_pdf" # Folder that contains .pdf files.
-VECTOR_STORE = DATA_DIR + "/vector_store" # Folder where Chroma saves and loads vector data.
+VECTOR_STORE = os.getenv("VECTOR_STORE", DATA_DIR + "/vector_store") # Folder where Chroma saves and loads vector data.
 COLLECTION = "rag_documents" # Name of the Chroma collection.
 CHUNK_SIZE = 1000 # Maximum characters per text chunk.
 CHUNK_OVERLAP = 200 # Number of characters shared between nearby chunks.
 EMBED_MODEL = "nomic-embed-text" # Ollama embedding model used to convert text to vectors (Remember to pull the embedding model by running the command: ollama pull nomic-embed-text)
 LLM_MODEL = "qwen2.5:0.5b" # Ollama model name for generating answers (Remember to pull the LLM model by running the command: ollama pull qwen2.5:0.5b).
 TEMPERATURE = 0.0 # Controls how random or creative the model response is (the higher, the more creative; 0.0: deterministic).
-OLLAMA_URL = "http://127.0.0.1:11434" # URL of local (127.0.0.1) Ollama server. Its default port is 11434
+OLLAMA_URL = os.getenv("OLLAMA_URL", "http://127.0.0.1:11434") # URL of local (127.0.0.1) Ollama server. Its default port is 11434
 TOP_K = 5 # Number of top-matched chunks to retrieve.
 SCORE_THRESHOLD = 0.3 # Minimum average relevance score before trusting retrieved context.
 SAMPLE_QUESTION = "How many students are there at Fulbright?" # Default question if user does not pass --question.
